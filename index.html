@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf3ff">
+<title>SMATHAMOTION</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="channel-overlay" id="channelOverlay" role="dialog" aria-modal="true" aria-labelledby="channelTitle">
+  <section class="channel-card">
+    <img class="channel-banner" src="assets/images/embedded-1.png" alt="Logo SMATHAMOTION">
+    <h2 class="channel-title" id="channelTitle">JOIN CHANNEL WHATSAPP</h2>
+    <p class="channel-desc">Ikuti saluran dizz not Dev untuk mendapatkan banyak website dan info menarik dari admin.</p>
+    <a class="channel-join" href="https://whatsapp.com/channel/0029Vb2rFCYKrWQxk7G9kJ3u" target="_blank" rel="noopener noreferrer">JOIN CHANNEL&nbsp; ↗</a>
+    <div class="channel-wait" id="channelWait">Tombol nanti saja tersedia dalam <strong id="channelCountdown">10</strong> detik</div>
+    <button class="channel-later" id="channelLater" type="button">NANTI SAJA</button>
+  </section>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">✦</div>
+      <div><h1>SMATHAMOTION</h1><small>ALIGHTMOTIONS TOOLS &amp; UTILITIES</small></div>
+    </div>
+    <div class="top-actions">
+      <div class="status" title="Status koneksi"><span class="dot"></span> API READY</div>
+      <button class="icon-btn" id="themeBtn" aria-label="Ganti tema" title="Ganti tema">☾</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">✧ &nbsp; SMART TOOLS AM</div>
+    <h2>Tools made <span>simple.</span></h2>
+    <p>UPGRADE YOUR ALIGHT MOTION ACCOUNT TO PREMIUM.</p>
+  </section>
+
+  <div class="local-clock glass" aria-label="Jam lokal perangkat">
+    <div class="clock-face"><span class="clock-hand hour"></span><span class="clock-hand minute"></span><span class="clock-center"></span></div>
+    <div class="clock-copy"><strong id="localClock">--:--</strong><small id="localTimezone">WAKTU PERANGKAT</small></div>
+    <span class="clock-live"><i></i> LIVE</span>
+  </div>
+
+  <button class="am-launch glass" id="amLaunch" type="button">
+    <span class="am-launch-icon">✦</span>
+    <span class="am-launch-copy"><strong>ALIGHT MOTION TOOLS</strong><small>Tap untuk membuka fitur AM Send &amp; Verify</small></span>
+    <span class="am-launch-arrow">↗</span>
+  </button>
+
+  <button class="history-launch glass" id="historyLaunch" type="button">
+    <span class="history-icon">◷</span>
+    <span><strong>RIWAYAT GLOBAL</strong><small>Lihat aktivitas premium, send &amp; verif</small></span>
+    <span class="history-arrow">↗</span>
+  </button>
+
+  <div class="am-modal" id="amModal" aria-hidden="true">
+    <div class="am-modal-backdrop" id="amBackdrop"></div>
+    <section class="am-modal-panel glass" role="dialog" aria-modal="true" aria-labelledby="amModalTitle">
+      <button class="am-close" id="amClose" type="button" aria-label="Tutup">×</button>
+      <div class="am-modal-heading"><span class="eyebrow">✧ SMART TOOLS AM</span><h2 id="amModalTitle">Pilih fitur <span>AM</span></h2><p>Pilih layanan yang ingin kamu gunakan.</p></div>
+      <div class="tools am-tools">
+    <section class="glass tool-card">
+      <div class="card-head">
+        <div class="tool-icon">➤</div>
+        <div><h3>AM SEND</h3><p>Kirim permintaan ke layanan </p></div>
+        <span class="tag">SEND</span>
+      </div>
+      <form id="sendForm">
+        <div class="field">
+          <label for="sendEmail">Gmail Address</label>
+          <input id="sendEmail" type="email" placeholder="user@gmail.com" autocomplete="email" required>
+          <div class="hint">Masukkan alamat Gmail yang akan diproses.</div>
+        </div>
+        <button class="primary" id="sendBtn" type="submit">SEND REQUEST&nbsp; ↗</button>
+      </form>
+      <div class="notice" id="sendNotice" role="status"></div>
+      <div class="result" id="sendResult">
+        <div class="result-title"><span>RESPONSE</span><button class="copy" type="button" data-copy="sendOutput">COPY</button></div>
+        <pre id="sendOutput"></pre>
+      </div>
+    </section>
+
+    <section class="glass tool-card">
+      <div class="card-head">
+        <div class="tool-icon verify">✓</div>
+        <div><h3>AM VERIFY</h3><p>Proses tautan verifikasi</p></div>
+        <span class="tag">VERIFY</span>
+      </div>
+      <form id="verifyForm">
+        <div class="field">
+          <label for="verifyEmail">Gmail Address</label>
+          <input id="verifyEmail" type="email" placeholder="user@gmail.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="verifyLink">Verification Link</label>
+          <input id="verifyLink" type="url" placeholder="https://example.com/verification-link" required>
+          <div class="hint">Tempel tautan verifikasi lengkap yang kamu terima.</div>
+        </div>
+        <button class="primary" id="verifyBtn" type="submit">VERIFY NOW&nbsp; ↗</button>
+      </form>
+      <div class="notice" id="verifyNotice" role="status"></div>
+      <div class="result" id="verifyResult">
+        <div class="result-title"><span>RESPONSE</span><button class="copy" type="button" data-copy="verifyOutput">COPY</button></div>
+        <pre id="verifyOutput"></pre>
+      </div>
+    </section>
+</div>
+      <div class="am-tabs" role="group" aria-label="Pilih fitur">
+        <button class="am-tab active" type="button" data-tab="send">➤ &nbsp; SEND</button>
+        <button class="am-tab" type="button" data-tab="verify">✓ &nbsp; VERIFY</button>
+      </div>
+    </section>
+  </div>
+
+  <details class="glass settings">
+    <summary>API CONFIGURATION</summary>
+    <div class="settings-body">
+      <p>Masukkan API key untuk sesi ini. Key hanya disimpan sementara di memori halaman dan tidak dimasukkan ke LocalStorage.</p>
+      <div class="field" style="margin-bottom:0">
+        <label for="apiKey">API Key</label>
+        <input id="apiKey" type="password" placeholder="Masukkan API key" autocomplete="off">
+      </div>
+      <p class="settings-warning">Keamanan: jangan publikasikan API key di file HTML. Siapa pun dapat melihat key yang digunakan browser melalui DevTools / Network. Untuk website publik, pindahkan key ke backend proxy. Jangan gunakan key produksi di halaman ini.</p>
+    </div>
+  </details>
+
+  <footer class="footer">© <span id="year"></span> <b>SMATHAMOTION</b> · Advanced Tools &amp; Utilities</footer>
+</div>
+<div class="history-modal" id="historyModal" aria-hidden="true">
+  <div class="history-backdrop" id="historyBackdrop"></div>
+  <section class="history-panel glass" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <button class="am-close" id="historyClose" type="button" aria-label="Tutup">×</button>
+    <div class="am-modal-heading">
+      <span class="eyebrow">✧ ACTIVITY CENTER</span>
+      <h2 id="historyTitle">RIWAYAT <span>GLOBAL</span></h2>
+      <p>Aktivitas akun premium, send, dan verifikasi.</p>
+    </div>
+    <div class="history-empty">
+      <div class="history-empty-icon">⌁</div>
+      <strong>DATA GLOBAL BELUM TERHUBUNG</strong>
+      <p>Website saat ini belum memiliki endpoint API untuk mengambil riwayat dari semua pengguna. Hubungkan endpoint riwayat dari backend agar aktivitas global dapat ditampilkan secara real-time.</p>
+      <small>Jam di halaman ini tetap mengikuti waktu lokal perangkat.</small>
+    </div>
+  </section>
+</div>
+
+<div class="admin-login-modal" id="adminLoginModal" aria-hidden="true">
+  <div class="admin-backdrop" data-admin-close></div>
+  <section class="admin-panel glass" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <button class="am-close" type="button" data-admin-close aria-label="Tutup">×</button>
+    <div class="am-modal-heading">
+      <span class="eyebrow">✧ RESTRICTED ACCESS</span>
+      <h2 id="adminLoginTitle">ADMIN <span>LOGIN</span></h2>
+      <p>Masukkan PIN admin untuk membuka pengaturan website.</p>
+    </div>
+    <div class="field">
+      <label for="adminPin">ADMIN PIN</label>
+      <input id="adminPin" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan 6 digit PIN" autocomplete="off">
+    </div>
+    <div class="notice" id="adminLoginNotice" role="status"></div>
+    <button class="primary" id="adminLoginBtn" type="button">LOGIN ADMIN ↗</button>
+  </section>
+</div>
+
+<div class="admin-dashboard-modal" id="adminDashboardModal" aria-hidden="true">
+  <div class="admin-backdrop" data-dashboard-close></div>
+  <section class="admin-panel admin-dashboard glass" role="dialog" aria-modal="true" aria-labelledby="adminDashboardTitle">
+    <button class="am-close" type="button" data-dashboard-close aria-label="Tutup">×</button>
+    <div class="am-modal-heading">
+      <span class="eyebrow">✧ CONTROL CENTER</span>
+      <h2 id="adminDashboardTitle">ADMIN <span>PANEL</span></h2>
+      <p>Pengaturan server, limit API, dan maintenance.</p>
+    </div>
+
+    <div class="admin-section">
+      <h3>GANTI SERVER</h3>
+      <p>Pilih API key yang akan dipakai untuk permintaan berikutnya.</p>
+      <div class="admin-server-list" id="serverList" aria-live="polite"></div>
+      <div class="admin-current" id="activeServerLabel">SERVER AKTIF: SERVER 2</div>
+      <form class="admin-server-form" id="addServerForm">
+        <label for="newServerName">NAMA SERVER</label>
+        <input id="newServerName" type="text" maxlength="32" placeholder="Contoh: SERVER 3" required>
+        <label for="newServerUrl">BASE URL API</label>
+        <input id="newServerUrl" type="url" placeholder="https://api.example.com" required>
+        <label for="newServerKey">API KEY</label>
+        <input id="newServerKey" type="password" autocomplete="new-password" placeholder="Masukkan API key" required>
+        <button class="primary" type="submit">+ TAMBAHKAN SERVER</button>
+      </form>
+      <div class="admin-server-note">Catatan keamanan: server dan API key tambahan disimpan di browser/perangkat ini. API key yang disimpan di frontend dapat dilihat oleh pengguna yang memiliki akses ke browser. Untuk keamanan sungguhan, simpan key di backend.</div>
+    </div>
+
+    <div class="admin-section">
+      <h3>CEK LIMIT API</h3>
+      <p>Memeriksa limit menggunakan API key server yang sedang aktif.</p>
+      <button class="primary" id="checkLimitBtn" type="button">CEK LIMIT ↗</button>
+      <pre class="admin-limit-result" id="limitResult">Belum ada pemeriksaan.</pre>
+    </div>
+
+    <div class="admin-section">
+      <h3>MAINTENANCE MODE</h3>
+      <p>Mode maintenance tersimpan pada browser/perangkat ini. Untuk menerapkannya ke semua pengunjung, perlu pengaturan di server/backend.</p>
+      <div class="admin-maintenance-row">
+        <span id="maintenanceStatus">STATUS: OFF</span>
+        <button class="admin-toggle" id="maintenanceToggle" type="button" aria-pressed="false">AKTIFKAN</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="maintenance-screen" id="maintenanceScreen" aria-hidden="true">
+  <div class="maintenance-card">
+    <div class="maintenance-mark">✦</div>
+    <span class="eyebrow">SYSTEM UPDATE</span>
+    <h1>WEBSITE SEDANG MAINTENANCE TUNGGU SEBENTAR LAGI HINGGA WEBSITE SUDAH KELAR DI FIX/UPDATE</h1>
+    <p>Silakan tunggu sampai proses perbaikan selesai.</p>
+    <button id="maintenanceAgain" type="button">LAGI</button>
+    <small id="maintenanceTapCount">KETUK “LAGI” 20X UNTUK MEMBUKA WEBSITE · 0/20</small>
+  </div>
+</div>
+
+<div class="countdown-overlay" id="countdownOverlay" aria-hidden="true">
+  <div class="countdown-box"><div class="countdown-orbit"></div><strong id="countdownNumber">3</strong><span>PREPARING REQUEST</span></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
